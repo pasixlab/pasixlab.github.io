@@ -1,35 +1,56 @@
 ---
+import { languages, type Lang } from "../i18n/content";
+
 export interface Props {
+  lang: Lang;
   title: string;
   description: string;
 }
 
-const { title, description } = Astro.props;
+const { lang, title, description } = Astro.props;
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(languages[lang].path, site).href;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      (Object.keys(languages) as Lang[]).map((l) => (
+        <link
+          rel="alternate"
+          hreflang={l}
+          href={new URL(languages[l].path, site).href}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(languages.it.path, site).href}
+    />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content="https://pasixlab.com/" />
+    <meta property="og:url" content={canonical} />
     <meta
       property="og:image"
-      content="https://pasixlab.com/full_metal_jacket.jpg"
+      content={new URL("/full_metal_jacket.jpg", site).href}
     />
+    <meta property="og:locale" content={lang === "it" ? "it_IT" : "en_US"} />
     <meta property="og:site_name" content="PasixLab" />
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content="website" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lato&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lato:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -40,23 +61,36 @@ const { title, description } = Astro.props;
 <style is:global>
   :root {
     --accent: #8c0808;
-    --font: rgb(179, 179, 179);
-    --background: rgb(0, 0, 0);
-    --foregraund: #4d1212;
+    --accent-bright: #c81e1e;
+    --background: #0a0a0a;
+    --surface: #121212;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.22);
+    --text: rgb(170, 170, 170);
+    --text-strong: rgb(236, 236, 236);
     font-size: 16px;
-    line-height: 1.15;
-    font-family: "Lato", sans-serif;
+    line-height: 1.5;
+    font-family: "Lato", system-ui, sans-serif;
     background-color: var(--background);
-    color: var(--font);
-  }
-  @media screen and (min-width: 992px) {
-    :root {
-      font-size: 20px;
-    }
+    color: var(--text);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
   * {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 3px;
+  }
+  section[id] {
+    scroll-margin-top: 60px;
   }
 </style>

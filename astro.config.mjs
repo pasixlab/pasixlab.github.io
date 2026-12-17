@@ -2,5 +2,9 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://pasixlab.github.io",
+  site: "https://pasixlab.com",
+  i18n: {
+    defaultLocale: "it",
+    locales: ["it", "en"],
+  },
 });
