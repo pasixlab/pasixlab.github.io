@@ -39,10 +39,11 @@ const canonical = new URL(languages[lang].path, site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta
-      property="og:image"
-      content={new URL("/full_metal_jacket.jpg", site).href}
-    />
+    <meta property="og:image" content={new URL(`/og-${lang}.jpg`, site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content={lang === "it" ? "it_IT" : "en_US"} />
     <meta property="og:site_name" content="PasixLab" />
     <meta property="og:type" content="website" />

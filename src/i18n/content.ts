@@ -8,7 +8,7 @@ export const languages: Record<Lang, { label: string; path: string }> = {
 export const content = {
   it: {
     meta: {
-      title: "pasixLab – Dati, integrazioni e AI per le PMI della Brianza",
+      title: "pasixLab – Data integration, AI e sicurezza per le PMI della Brianza",
       description:
         "Siamo cresciuti tra i capannoni della Brianza e da anni costruiamo software per grandi volumi di dati. Collaboriamo con le PMI su data integration, AI, automazione e sicurezza.",
     },
@@ -71,7 +71,7 @@ export const content = {
   },
   en: {
     meta: {
-      title: "pasixLab – Data, integration and AI for small and mid-sized manufacturers",
+      title: "pasixLab – Data integration, AI and security for SMEs in Brianza",
       description:
         "We grew up among the small businesses of Brianza and have spent years building software for large volumes of data. We work with SMEs on data integration, AI, automation and security.",
     },

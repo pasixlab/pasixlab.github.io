@@ -11,5 +11,6 @@
   },
   "dependencies": {
     "astro": "^7.5.2"
-  }
+  },
+  "packageManager": "pnpm@12.29.0"
 }
